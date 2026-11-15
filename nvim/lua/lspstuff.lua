@@ -51,7 +51,9 @@ local on_attach = function(_, buffer)
   map("n", "<leader>ca", vim.lsp.buf.code_action, bufopts)
   map("n", "<leader>lc", vim.lsp.codelens.run, bufopts)
   map("n", "gr", vim.lsp.buf.references, bufopts)
-  map("n", "<leader>lr", vim.cmd.LspRestart, bufopts)
+  map("n", "<leader>lr", function()
+    vim.cmd.lsp("restart")
+  end, bufopts)
 end
 
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -184,8 +186,9 @@ vim.lsp.config("ts_ls", {
     plugins = {
       {
         name = "@vue/typescript-plugin",
-        location = node_modules_dir .. "/@vue/typescript-plugin/",
-        languages = { "javascript", "typescript", "vue" },
+        location = node_modules_dir .. "/@vue/language-server",
+        languages = { "vue" },
+        configNamespace = "typescript",
       },
     },
   },
