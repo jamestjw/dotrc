@@ -46,8 +46,10 @@ rustup default stable
 - **Version managers** — rustup is kept (rust-analyzer & friends work better
   with it), node/ruby come from nixpkgs, and `mise` still works for
   per-project runtimes because `programs.nix-ld.enable = true` lets its
-  downloaded binaries run. rbenv, nvm, pyenv, ghcup, juliaup, RVM, opam from
-  the old `.bashrc` were dropped — use mise or a `nix shell` instead.
+  downloaded binaries run. Its shims are also on the session-wide `PATH`, so
+  the pinned Neovim 0.12.5 is used outside interactive shells. rbenv, nvm,
+  pyenv, ghcup, juliaup, RVM, opam from the old `.bashrc` were dropped — use
+  mise or a `nix shell` instead.
 - **Snaps** (`yazi`, `pinta`) → plain nixpkgs packages.
 - **`gem install tmuxinator`** → `pkgs.tmuxinator`.
 - **`cargo install tealdeer`**, **webi shfmt**, **copr lazygit** → nixpkgs.
@@ -68,4 +70,9 @@ rustup default stable
 - **nvim/mason caveat**: LSPs installed *by mason* are generic binaries —
   they run thanks to nix-ld, but the ones the config actually uses are also
   provided natively (`lua-language-server`, `clangd`, `harper`, `stylua`,
-  `black`, `shfmt`, `yamlfmt`).
+  `ruff`, `black`, `shfmt`, `yamlfmt`, the Elm toolchain, and `tree-sitter`).
+  Black remains installed because Helix still uses it; Neovim uses Ruff.
+- **lazy.nvim lockfile**: `~/.config/nvim` is store-backed and read-only, so
+  run plugin updates with `XDG_CONFIG_HOME` pointing at the writable checkout
+  (for example, `XDG_CONFIG_HOME="$HOME/dotrc" nvim`), commit
+  `nvim/lazy-lock.json`, then rebuild.

@@ -29,6 +29,7 @@ in
     # Formatters / LSPs (mise config.toml + asdf .tool-versions)
     babashka
     black
+    ruff
     fd
     harper              # harper-ls
     kubernetes-helm
@@ -38,12 +39,16 @@ in
     yq-go               # mikefarah yq, what mise installs
     clang-tools         # clangd
     lua-language-server
+    elmPackages.elm
+    elmPackages.elm-language-server
+    elmPackages.elm-format
 
     # Things the nvim config needs at runtime (lazy.nvim, treesitter, telescope)
     gcc
     gnumake
     unzip
     ripgrep
+    tree-sitter
 
     # Languages / version managers. mise still works for per-project
     # runtimes thanks to programs.nix-ld in configuration.nix; rustup
@@ -165,6 +170,10 @@ in
         source $1/bin/activate
       }
 
+      mkenv() {
+        rm -rf $1 && python -m venv $1 && source $1/bin/activate
+      }
+
       touch2() { mkdir -p "$(dirname "$1")" && touch "$1"; }
 
       # yazi with cwd-on-exit
@@ -221,6 +230,7 @@ in
   };
 
   home.sessionPath = [
+    "$HOME/.local/share/mise/shims"
     "$HOME/scripts"
     "$HOME/bin"
     "$HOME/.local/bin"
@@ -259,6 +269,8 @@ in
       co = "checkout";
       oc = "checkout";
       ci = "commit";
+      ic = "commit";
+      puhsh = "push";
       st = "status";
       br = "branch";
       hist = ''log --pretty=format:"%h %ad | %s%d [%an]" --graph --date=short -n15'';
@@ -267,9 +279,9 @@ in
       pfl = "push --force-with-lease";
       prom = "pull --rebase origin main";
       pro = "pull --rebase origin";
-      psetup = "push --set-upstream origin $(git branch --show-current)";
       cp = "cherry-pick";
       mc = "merge --continue --no-edit";
+      rmbranch = "push origin --delete";
       dft = "difftool";
       dlog = "!f() { GIT_EXTERNAL_DIFF=difft git log -p --ext-diff $@; }; f";
     };
@@ -290,6 +302,7 @@ in
       };
       pager.difftool = true;
       include.path = "~/.gitconfig-local";
+      includeIf."gitdir:~/Documents/sollum/".path = "~/.gitconfig-work";
     };
   };
 
@@ -303,8 +316,8 @@ in
   };
 
   # ------------------------------------------------------------------
-  # Neovim — mise pinned 0.11.3; nixos-25.11 ships 0.11.x. The lazy.nvim
-  # config is symlinked at ~/.config/nvim (see above).
+  # Neovim — mise provides the pinned version through its session-wide shim.
+  # The nixpkgs package remains available as a fallback.
   # ------------------------------------------------------------------
   programs.neovim = {
     enable = true;
