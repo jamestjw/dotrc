@@ -1,13 +1,38 @@
 #!/bin/sh
 
 # From https://github.com/KoviRobi/feh-random-background/blob/master/feh-random-background
+# Usage: feh-random-background [-d SUBDIR]... [feh options]
+# -d restricts the pool to subdirectories of $BGDIR (or absolute paths); repeatable.
 
 BGDIR=${BGDIR:-$HOME/Pictures/wallpapers}
 BGSTATE=${BGSTATE:-$HOME/.feh-random-background}
 EXTENSIONS=${BGEXTENSIONRE:-"png\|jpg\|jpeg\|gif\|tiff"}
 
+SEARCH_DIRS=
+while [ "$1" = "-d" ]; do
+  [ -n "$2" ] || { echo "-d requires a directory" >&2; exit 2; }
+  case "$2" in
+    /*) dir=$2 ;;
+    *) dir=$BGDIR/$2 ;;
+  esac
+  [ -d "$dir" ] || { echo "Not a directory: $dir" >&2; exit 2; }
+  SEARCH_DIRS="$SEARCH_DIRS$dir
+"
+  shift 2
+done
+
+if [ -n "$SEARCH_DIRS" ]; then
+  BGSTATE="$BGSTATE.$(printf '%s' "$SEARCH_DIRS" | sort | cksum | cut -d' ' -f1)"
+fi
+
 if [ ! -s "$BGSTATE" ]; then
-  find -L "$BGDIR" -type f -iregex ".*\.\($EXTENSIONS\)" -print0 | shuf -z > "$BGSTATE"
+  if [ -n "$SEARCH_DIRS" ]; then
+    printf '%s' "$SEARCH_DIRS" | while IFS= read -r dir; do
+      find -L "$dir" -type f -iregex ".*\.\($EXTENSIONS\)" -print0
+    done | shuf -z > "$BGSTATE"
+  else
+    find -L "$BGDIR" -type f -iregex ".*\.\($EXTENSIONS\)" -print0 | shuf -z > "$BGSTATE"
+  fi
   if [ "$(wc -c < "$BGSTATE")" -eq 0 ]; then
     echo "No background images to choose from"
     exit 1
