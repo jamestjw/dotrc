@@ -10,8 +10,8 @@ enter ~/Documents/sollum/sunaas
   [[ -d .venv ]] && echo "Loading .venv" && source .venv/bin/activate
   set -a; [[ -f $PWD/.local_env ]] && echo "Loading local env file" && source .local_env; set +a
   export PROJECT_SUBDOMAIN="internal."
-  export GOOGLE_APPLICATION_CREDENTIALS=$PWD/terraform/gcloud_sa.json
-  gcloud auth activate-service-account --key-file=$PWD/terraform/gcloud_sa.json
+  export GOOGLE_APPLICATION_CREDENTIALS=$HOME/Documents/sollum/sunaas/terraform/gcloud_sa.json
+  gcloud auth activate-service-account --key-file=$HOME/Documents/sollum/sunaas/terraform/gcloud_sa.json
   export GCP_PROJECT="sunaas-${PROJECT_SUBDOMAIN%?}"
   gcloud config set project $GCP_PROJECT
 
