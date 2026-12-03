@@ -6,7 +6,10 @@
   "permissions": {
     "defaultMode": "auto"
   },
-  "model": "sonnet",
+  "model": "opus",
+  "env": {
+    "SOLLUM_PATH": "/home/jamestjw/Documents/sollum"
+  },
   "hooks": {
     "PreToolUse": [
       {
@@ -23,15 +26,40 @@
   "enabledPlugins": {
     "pyright-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
-    "rust-analyzer-lsp@claude-plugins-official": true
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "pstack@cursor-plugins": true,
+    "sunaas-ops@sunaas-agents": true
+  },
+  "extraKnownMarketplaces": {
+    "cursor-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "cursor/plugins"
+      }
+    },
+    "sunaas-agents": {
+      "source": {
+        "source": "directory",
+        "path": "/home/jamestjw/Documents/sollum/sunaas-agents"
+      }
+    }
   },
   "spinnerTipsEnabled": false,
   "effortLevel": "medium",
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    }
+  },
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
   "theme": "dark",
   "skipAutoPermissionPrompt": true,
   "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(helm:*prod-edge-values.yaml*) — edits or applies against helm-v2/prod-edge-values.yaml"
+    ],
     "environment": [
       "### Org-wide",
       "**Organization**: None configured",
@@ -57,10 +85,6 @@
       "**Trusted repo**: /home/jamestjw/Documents/sollum/sollummicroservicearchitecture/smrectifier and its remote gitlab.com:sollum/sollummicroservicearchitecture/smrectifier",
       "**Org-specific CLIs**: rtk (routine under this project, 110× in transcripts)",
       "routine under smrectifier/ prefix qualifier: rtk, basedpyright, ruff usage observed as routine within this project"
-    ],
-    "soft_deny": [
-      "$defaults",
-      "Bash(helm:*prod-edge-values.yaml*) — edits or applies against helm-v2/prod-edge-values.yaml"
     ]
   }
 }

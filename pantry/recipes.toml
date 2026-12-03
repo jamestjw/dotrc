@@ -114,6 +114,15 @@ presets = [
 choices = { service = ["smclientportal", "smgreenhousemanager"], env = ["dev", "staging", "prod"] }
 
 [[recipe]]
+name = "mosquitto client from pod"
+tags = ["mqtt", "sollum"]
+description = "Run mosquitto client from pod"
+safety = "confirm"
+command = """
+apk add --no-cache mosquitto-clients && mosquitto_sub -h $MQTT_HOST -p $MQTT_PORT -u $MQTT_USERNAME -P $MQTT_PASSWORD -t 'sollum/warehouse/rectifier/configs' -V mqttv5
+"""
+
+[[recipe]]
 name = "force kill k8s pod"
 tags = ["k8s", "kubectl"]
 description = "Forcefully kill a k8s pod"
