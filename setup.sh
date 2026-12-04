@@ -75,6 +75,9 @@ sudo dnf install btop -y
 sudo dnf copr enable atim/lazygit -y
 sudo dnf install lazygit -y
 
+# GitLab CLI
+sudo dnf install glab -y
+
 sudo dnf install xclip -y # Clipboard
 
 # Formatters

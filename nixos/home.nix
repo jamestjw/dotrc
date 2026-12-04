@@ -25,6 +25,7 @@ in
     tmuxinator    # was `gem install tmuxinator`
     difftastic    # git difftool
     lazygit       # was copr atim/lazygit; mise pinned 0.52.0
+    glab
 
     # Formatters / LSPs (mise config.toml + asdf .tool-versions)
     babashka
