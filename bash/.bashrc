@@ -212,9 +212,6 @@ export PATH="/home/jamestjw/.local/bin:$PATH"
 # Activate mise environment (must run after other PATH modifications)
 [ -x "$(which mise)" ] && eval "$(mise activate bash)"
 
-# Initiate zoxide last so later shell integrations do not overwrite its hook.
-eval "$(zoxide init bash --no-cmd)"
-
 # Setup `ondir` hooks
 if command -v ondir 2>&1 >/dev/null; then
   cd() {
@@ -241,3 +238,10 @@ fi
 zi() {
   __zoxide_zi "$@"
 }
+
+if command -v direnv >/dev/null 2>&1; then
+  eval "$(direnv hook bash)"
+fi
+
+# zoxide 0.9.7 checks only the first entry of Bash's PROMPT_COMMAND array.
+eval "$(zoxide init bash --no-cmd)"

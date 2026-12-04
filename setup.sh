@@ -41,7 +41,7 @@ ln -sf "$DOTFILES_DIR/claude/settings.json" "$HOME/.claude/settings.json"
 source $HOME/.bashrc
 
 sudo dnf update -y
-sudo dnf install snapd -y
+sudo dnf install -y snapd direnv
 
 # Install mise package manager
 curl https://mise.run | sh
