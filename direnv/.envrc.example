@@ -1,0 +1,18 @@
+watch_file .local_env .venv/bin/python venv/bin/python
+
+if [[ -f .local_env ]]; then
+  set -a
+  source ./.local_env || exit $?
+  set +a
+fi
+
+if [[ -x .venv/bin/python ]]; then
+  export VIRTUAL_ENV="$PWD/.venv"
+elif [[ -x venv/bin/python ]]; then
+  export VIRTUAL_ENV="$PWD/venv"
+else
+  return 0
+fi
+
+unset PYTHONHOME
+PATH_add "$VIRTUAL_ENV/bin"

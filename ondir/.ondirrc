@@ -1,11 +1,13 @@
 enter ~/Documents/sollum/([^/]+)/([^/]+)
-  echo "Entering sollum project dir"
-  set -a; [[ -f $PWD/.local_env ]] && echo "Loading local env file" && source .local_env; set +a
-  # export $(grep -v '^#' .local_env | xargs)
+  if [[ $PWD != "$HOME/Documents/sollum/sollummicroservicearchitecture/"* && -f $PWD/.local_env ]]; then
+    set -a
+    source .local_env
+    set +a
+  fi
 
 enter ~/Documents/sollum/sunaas
   echo "Entering sollum Sunaas terraform dir"
-  set -a; [[ -f $PWD/.local_env ]] && echo "Loading local env file" && source .local_env; set +a
+  set -a; [[ -f $PWD/.local_env ]] && source .local_env; set +a
   export PROJECT_SUBDOMAIN="internal."
   export GOOGLE_APPLICATION_CREDENTIALS=$HOME/Documents/sollum/sunaas/terraform/gcloud_sa.json
   gcloud auth activate-service-account --key-file=$HOME/Documents/sollum/sunaas/terraform/gcloud_sa.json
@@ -13,7 +15,9 @@ enter ~/Documents/sollum/sunaas
   gcloud config set project $GCP_PROJECT
 
 leave ~/Documents/sollum/([^/]+)/([^/]+)
-  [[ -f $OLDPWD/.local_env ]] && unset `sed '/^#/d' $OLDPWD/.local_env | sed 's/=.*//'`
+  if [[ $OLDPWD != "$HOME/Documents/sollum/sollummicroservicearchitecture/"* && -f $OLDPWD/.local_env ]]; then
+    unset `sed '/^#/d' $OLDPWD/.local_env | sed 's/=.*//'`
+  fi
 
 enter ~/Documents/myprojects/oracle-tf
   export KUBECONFIG=/home/jamestjw/.kube/oracle-oke-free.yaml
