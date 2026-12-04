@@ -139,3 +139,6 @@ codedb*
 
 # Harper
 .harper-dictionary.txt
+
+# Sollum
+environment/local.yaml
