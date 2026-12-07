@@ -136,6 +136,7 @@ codedb*
 .claude
 
 .env
+.envrc
 
 # Harper
 .harper-dictionary.txt
