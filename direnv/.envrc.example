@@ -1,8 +1,8 @@
-watch_file .local_env .venv/bin/python venv/bin/python
+watch_file .env .venv/bin/python venv/bin/python
 
-if [[ -f .local_env ]]; then
+if [[ -f .env ]]; then
   set -a
-  source ./.local_env || exit $?
+  source ./.env || exit $?
   set +a
 fi
 
