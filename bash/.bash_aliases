@@ -14,6 +14,7 @@ alias cr='git branch --show-current | cpecho'
 # Copy `pwd` output to clipboard without newline and echo it from the clipboard
 alias pwd='builtin pwd | cpecho'
 alias lg='lazygit'
+alias fmonday="$HOME/Documents/sollum/tools/fast-monday/scripts/tasks-fzf"
 
 # Git aliases
 alias gitm='git checkout main'
