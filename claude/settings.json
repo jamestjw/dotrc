@@ -1,4 +1,7 @@
 {
+  "env": {
+    "SOLLUM_PATH": "/home/jamestjw/Documents/sollum"
+  },
   "attribution": {
     "commit": "",
     "pr": ""
@@ -7,9 +10,6 @@
     "defaultMode": "auto"
   },
   "model": "opus",
-  "env": {
-    "SOLLUM_PATH": "/home/jamestjw/Documents/sollum"
-  },
   "hooks": {
     "PreToolUse": [
       {
@@ -28,7 +28,8 @@
     "typescript-lsp@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "pstack@cursor-plugins": true,
-    "sunaas-ops@sunaas-agents": true
+    "sunaas-ops@sunaas-agents": true,
+    "gopls-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "cursor-plugins": {
@@ -49,6 +50,9 @@
   "modelSettings": {
     "claude-sonnet-5-5": {
       "effortLevel": "medium"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "high"
     }
   },
   "tui": "fullscreen",
