@@ -1,0 +1,54 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": [
+    "~/cursor-plugins/pstack/skills",
+    "./.cursor/skills",
+    "~/Documents/sollum/tools/sollum-agent-toolkit/plugins/sunaas-ops/skills"
+  ],
+  "mcp": {
+    "servers": {
+      "monday": {
+        "type": "remote",
+        "url": "https://mcp.monday.com/mcp",
+        "disabled": false
+      },
+      "gitlab": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@zereight/mcp-gitlab"
+        ],
+        "environment": {
+          "GITLAB_PERSONAL_ACCESS_TOKEN": "{file:~/.config/opencode/secrets/gitlab-personal-access-token}",
+          "GITLAB_API_URL": "https://gitlab.com/api/v4"
+        }
+      },
+      "sunaas-prod": {
+        "type": "local",
+        "command": [
+          "sh",
+          "-c",
+          "set -a; . \"$HOME/.config/sunaas-mcp/prod-creds.env\"; set +a; exec \"$HOME/.local/bin/sunaas-mcp\""
+        ]
+      },
+      "sunaas-staging": {
+        "type": "local",
+        "command": [
+          "sh",
+          "-c",
+          "set -a; . \"$HOME/.config/sunaas-mcp/staging-creds.env\"; set +a; exec \"$HOME/.local/bin/sunaas-mcp\""
+        ]
+      },
+      "playwright": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@playwright/mcp@latest",
+          "--extension"
+        ]
+      }
+    }
+  }
+}

@@ -29,6 +29,18 @@ for dir in "${config_dirs[@]}"; do
     fi
 done
 
+mkdir -p "$CONFIG_DIR/opencode"
+for path in "opencode.json" "cli.json" "plugins" "skills"; do
+    source_path="$DOTFILES_DIR/opencode/$path"
+    target_path="$CONFIG_DIR/opencode/$path"
+    if [ -e "$target_path" ] && [ ! -L "$target_path" ]; then
+        echo "   Warning: $target_path exists and is not a symlink. Skipping."
+    elif [ -e "$source_path" ]; then
+        ln -snf "$source_path" "$target_path"
+        echo "   Symlinked ~/.config/opencode/$path"
+    fi
+done
+
 ln -sf "$DOTFILES_DIR/git/.gitconfig" "$HOME/.gitconfig"
 ln -sf "$DOTFILES_DIR/git/.gitignore_global" "$HOME/.gitignore_global"
 ln -sf "$DOTFILES_DIR/bash/.bashrc" "$HOME/.bashrc"
