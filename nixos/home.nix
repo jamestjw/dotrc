@@ -72,6 +72,7 @@ in
     xautolock
     dex
     networkmanagerapplet
+    pavucontrol
     brave
     evince
     pinta         # was a snap
@@ -261,10 +262,6 @@ in
     enable = true;
     userName = "James Tan";
     userEmail = "james_tan97@outlook.com";
-    signing = {
-      key = "C20EBFFB502C9F49";
-      signByDefault = true; # commit.gpgsign + tag.gpgSign
-    };
     lfs.enable = true;
     aliases = {
       co = "checkout";
@@ -287,6 +284,8 @@ in
       dlog = "!f() { GIT_EXTERNAL_DIFF=difft git log -p --ext-diff $@; }; f";
     };
     extraConfig = {
+      commit.gpgsign = false;
+      tag.gpgSign = false;
       core = {
         excludesfile = "~/.gitignore_global";
         hooksPath = "~/.githooks/";
@@ -327,7 +326,6 @@ in
     vimAlias = true;
   };
 
-  # GPG agent for commit signing (GPG_TTY exported in initExtra)
   programs.gpg.enable = true;
   services.gpg-agent = {
     enable = true;
