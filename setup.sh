@@ -58,7 +58,7 @@ sudo dnf install -y snapd direnv
 # Install mise package manager
 curl https://mise.run | sh
 mise install
-mise use --global neovim@version
+mise use --global neovim@0.13.0
 
 # TODO: neovim
 # TODO: Setup python

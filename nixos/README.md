@@ -48,7 +48,7 @@ mise install neovim
   with it), node/ruby come from nixpkgs, and `mise` still works for
   per-project runtimes because `programs.nix-ld.enable = true` lets its
   downloaded binaries run. Its shims are also on the session-wide `PATH`, so
-  the pinned Neovim 0.12.5 is used outside interactive shells after the
+  the pinned Neovim 0.13.0 is used outside interactive shells after the
   `mise install neovim` step above. rbenv, nvm,
   pyenv, ghcup, juliaup, RVM, opam from the old `.bashrc` were dropped — use
   mise or a `nix shell` instead.
