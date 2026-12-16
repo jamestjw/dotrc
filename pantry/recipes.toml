@@ -55,7 +55,7 @@ zLqEnwuTJk3LJL0xTQM0JzX4do3LCg7qQaCSKQhQ1SAwGaX1tv4HWInfOjgXAAA=
 EOF
 python3 /tmp/psql.py {database}
 '''
-presets = ["database=smdatawarehouse_db"]
+presets = ["database=smdatawarehouse_db", "database=smdatawarehouse_db_edge"]
 
 [[recipe]]
 name = "sollum cloud database"
